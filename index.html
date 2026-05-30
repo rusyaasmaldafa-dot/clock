@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mechanical Clock</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #08080a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100hv;
+            overflow: hidden;
+        }
+
+        .clock-frame {
+            position: relative;
+            width: 450px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: breathe 6s ease-in-out infinite;
+        }
+
+        @keyframes breathe {
+            0%, 100% {
+                transform: scale(1);
+                filter: drop-shadow(0 0 20px rgba(255, 68, 0, 0.2)) drop-shadow(0 0 40px rgba(138, 43, 226, 0.1));
+            }
+            50% {
+                transform: scale(1.02);
+                filter: drop-shadow(0 0 35px rgba(255, 68, 0, 0.4)) drop-shadow(0 0 70px rgba(138, 43, 226, 0.3));
+            }
+        }
+
+        .gear-back, .gear-middle, .gear-font, #hand-hour, #hand-minute, #hand-secon {
+            transform-origin: 225px 225px;
+        }
+
+        .gear-back{
+            animation: rotate-clockwise 40s linear infinite;
+        }
+
+        .gear-middle {
+            animation: rotate-counter 25s linear infinite;
+        }
+
+        .gear-font {
+            animation: rotate-clockwise 12s linear infinite;
+        }
+
+        @keyframes rotate-clockwise {
+            from{ transform: rotate(0deg);}
+            to { transform: rotate(360deg);}
+        }
+
+        @keyframes rotate-counter {
+            from { transform: rotate(360deg);}
+            to { transform: rotate(0deg);}
+        }
+
+        .neon-glow {
+            filter: drop-shadow(0 0 4px currentcolor) drop-shadow(0 0 10px currentcolor);
+        }
+    </style>
+    </head>
+    <body>
+        
+        <div class="clock-frame">
+            <svg width="450" height="450" viewBox="0 0 450 450" xmlns="https://www.w3.org/2000/svg">
+                <defs>
+                    <radialGradient id="inner-shadow" cx="50%" cy="50%">
+                        <stop offset="70%" stop-color="#08080a" stop-opacity="0" />
+                        <stop offset="100%" stop-color="#000000" stop-opacity="0.8" />
+                    </radialGradient>
+                </defs>
+
+                <circle cx="225" cy="225" r="200" fill="#0b0b0f" />
+
+                <circle class="neon-glow" cx="225" cy="225" r="200" stroke="#ff4500" stroke-width="4" fill="none" color="#ff4500" opacity="0.7" />
+                <circle cx="225" cy="225" r="190" stroke="#1f1f2e" stroke-width="2" fill="none" />
+
+                <g class="gear-back" stroke="#4a154b" stroke-width="3" fill="none" opacity="0.4">
+                    <circle cx="225" cy="225" r="150" stroke-dasharray="12, 12" />
+                    <circle cx="225" cy="225" r="130" />
+                    <line x1="225" y1="75" x2="225" y2="375" />
+                    <line x1="75" y1="225" x2="375" y2="225" />
+                    <line x1="119" y1="119" x2="331" y2="331" />
+                    <line x1="119" y1="331" x2="331" y2="119" />
+                </g>
+
+                <g class="gear-middle" stroke="00bfff" stroke-width="2.5" fil="none" opacity="0.35">
+                    <circle cx="225" cy="225" r="100" stroke-dasharray="8, 10" />
+                    <circle cx="225" cy="225" r="85" />
+                    <circle cx="225" cy="225" r="40" stroke-dasharray="4, 6" />
+                    <line x1="125" y1="225" x2="325" y2="225" />
+                    <line x1="225" y1="125" x2="225" y2="325" />
+                </g>
+
+                <g class="gear-font" stroke="#ffaa00" stroke-width="2" fill="none" opacity="0.6">
+                    <circle cx="225" cy="225" r="65" stroke-dasharray="10, 6" />
+                    <circle cx="225" cy="225" r="55" />
+                    <line x1="178" y1="178" x2="272" y2="272" />
+                    <line x1="178" y1="272" x2="272" y2="178" />
+                </g>
+
+                <circle cx="225" cy="225" r="200" fill="url(#inner-shadow)" pointer-events="none" />
+
+                <g class="neon-glow" fill="#da70d6" font-size="22" font-weight="bold" text-anchor="middle" font-family="'Times New Roman', Times, serif" color="#da70d6">
+                    <text x="225" y="55">XII</text>
+                    <text x="400" y="233">III</text>
+                    <text x="225" y="415">VI</text>
+                    <text x="50" y="233">IX</text>
+                </g>
+
+                <circle cx="225" cy="255" r="10" fill="#ffaa00" />
+
+                <line id="hand-hour" class="neon-glow" x1="225" y1="225" x2="225" y2="145" stroke="#ffffff" stroke-width="6" stroke-linecap="round" color=#ffffff />
+                <line id="hand-minute" class="neon-glow" x1="225" y1="225" x2="225" y2="100" stroke="#ff6600" stroke-width="4" stroke-linecap="round" color=#ff6600 />
+                <line id="hand-second" class="neon-glow" x1="225" y1="225" x2="225" y2="80" stroke="#ff007f" stroke-width="2" stroke-linecap="round" color=#ff007f />
+
+                <circle cx="225" cy="225" r="5" fill="#08080a" />
+            </svg>
+        </div>
+
+        <script>
+            function updateClock() {
+                const now = new Date();
+                const hours = now.getHours();
+                const minutes = now.getMinutes();
+                const second = now.getSeconds();
+
+                const secondDeg = seconds * 6;
+                const minuteDeg = (minutes * 6) + (seconds * 0.1);
+                const hourDeg = ((hours % 12) * 30) + (minutes * 0.5);
+
+                
+                document.getElementById('hand-second').style.transform = 'rotate(${secondDeg}deg)';
+                document.getElementById('hand-minute').style.transform = 'rotate(${minuteDeg}deg)';
+                document.getElementById('hand-hour').style.transform = 'rotate(${hourDeg}deg)';
+            }
+
+            setInterval(updateClock, 1000);
+            updateClock();
+        </script>
+    </body>
+    </html>
